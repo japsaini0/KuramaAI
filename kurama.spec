@@ -23,6 +23,8 @@ datas = [
     (str(ROOT / "frontend"), "frontend"),
     # Assets (banner image etc.)
     (str(ROOT / "assets"), "assets"),
+    # Config template (no secrets)
+    (str(ROOT / ".env.example"), "."),
 ]
 
 # pydantic-settings needs its own metadata at runtime
@@ -64,10 +66,13 @@ hiddenimports = [
     "pyttsx3",
     "pyttsx3.drivers",
     "pyttsx3.drivers.sapi5",
-    # tray
+    # tray & quickbox overlay
     "pystray",
     "PIL",
     "PIL.Image",
+    "PIL.ImageDraw",
+    "PIL.ImageTk",
+    "tkinter",
     # rapidfuzz
     "rapidfuzz",
     # kurama submodules
@@ -86,7 +91,6 @@ a = Analysis(
     runtime_hooks=[],
     excludes=[
         # Strip things we never use to keep the bundle smaller
-        "tkinter",
         "matplotlib",
         "scipy",
         "pandas",

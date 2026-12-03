@@ -5,8 +5,8 @@ Thanks for your interest! Here's how to get started.
 ## Setup
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/kurama.git
-cd kurama
+git clone https://github.com/japsaini0/kuramaai.git
+cd kuramaai
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt

@@ -112,8 +112,8 @@ def _check_no_key_in_spec() -> None:
                 continue
             key, _, val = stripped.partition("=")
             val = val.strip()
-            if val and any(
-                key.strip().upper().endswith(("_API_KEY", "_ACCESS_KEY", "_TOKEN", "_SECRET"))
+            if val and key.strip().upper().endswith(
+                ("_API_KEY", "_ACCESS_KEY", "_TOKEN", "_SECRET")
             ):
                 _warn(
                     f"  .env has a value for {key.strip()} – this file stays on YOUR machine "
@@ -155,7 +155,7 @@ def _write_release_info() -> None:
         "security_notes": [
             "No API keys are embedded in this binary.",
             "Users set their own key via the Admin Panel on first run.",
-            "Keys are stored in %APPDATA%\\Kurama\\.env (never uploaded).",
+            "Keys are stored locally in .env next to Kurama.exe (never uploaded).",
             "The app binds to 127.0.0.1 only – not reachable from the network.",
         ],
     }

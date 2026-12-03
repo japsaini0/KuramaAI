@@ -4,10 +4,10 @@
 
 **A Jarvis-inspired AI daemon for Windows. Talks, listens, automates — entirely on your machine.**
 
-[![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-blue?logo=windows)](https://github.com)
+[![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-blue?logo=windows)](https://github.com/japsaini0/kuramaai)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-yellow?logo=python)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![Release](https://img.shields.io/badge/Download-Kurama.exe-orange)](https://github.com/YOUR_USERNAME/kurama/releases/latest)
+[![Release](https://img.shields.io/badge/Download-Kurama.exe-orange)](https://github.com/japsaini0/kuramaai/releases/latest)
 
 [**⬇ Download (Windows .exe)**](https://github.com/japsaini0/kuramaai/releases/latest) · [**Docs**](#-rest-api--websocket-reference) · [**Report a bug**](https://github.com/japsaini0/kuramaai/issues)
 
@@ -34,17 +34,17 @@ Kurama is a **background AI daemon** that runs silently on Windows. It gives you
 
 ### Option A — Download the app (easiest)
 
-1. Go to [**Releases**](https://github.com/YOUR_USERNAME/kurama/releases/latest) and download `Kurama.exe`
+1. Go to [**Releases**](https://github.com/japsaini0/kuramaai/releases/latest) and download `Kurama.exe`
 2. Double-click it — Kurama starts and a tray icon appears
 3. Open **Admin Panel** → `http://127.0.0.1:8765/admin` → paste your API key
-4. Done! Say **"Hey Kurama"** or press **`Win+Shift`**
+4. Done! Press **`Win+Shift`** or enable **"Hey Kurama"** from the tray / Admin Panel
 
 ### Option B — Run from source
 
 ```powershell
 # 1. Clone
-git clone https://github.com/YOUR_USERNAME/kurama.git
-cd kurama
+git clone https://github.com/japsaini0/kuramaai.git
+cd kuramaai
 
 # 2. Create virtual environment
 python -m venv .venv
@@ -83,7 +83,7 @@ python run_kurama.py --open
 ## 🗂️ Project Structure
 
 ```
-kurama/
+kuramaai/
 ├── run_kurama.py          # Main entrypoint
 ├── build.py               # Build Kurama.exe
 ├── kurama.spec            # PyInstaller config
@@ -106,7 +106,7 @@ kurama/
 │   └── admin/             # Admin panel (/admin)
 │
 └── data/                  # Created at runtime — NOT committed (gitignored)
-    ├── kurama.db           # SQLite database
+    ├── kurama.db          # SQLite database
     └── runtime_settings.json
 ```
 
@@ -158,7 +158,8 @@ See [SECURITY.md](SECURITY.md) for the full policy and how to report vulnerabili
 To produce a single distributable `Kurama.exe`:
 
 ```powershell
-python build.py          # → dist/Kurama.exe  (~43 MB)
+pip install pyinstaller  # once, in your .venv
+python build.py          # → dist/Kurama.exe  (~120 MB)
 python build.py --clean  # wipe and rebuild fresh
 python build.py --debug  # keep console for debugging
 ```
