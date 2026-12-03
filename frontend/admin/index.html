@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KuramaBot: Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <div class="brand">
+        <img src="/admin/assets/kurama-emblem.png" alt="KuramaBot logo">
+        <div class="brand-name">KuramaBot</div>
+        <div class="brand-sub">Admin Panel</div>
+      </div>
+
+      <nav class="nav-list">
+        <button type="button" class="nav-btn is-active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+          Dashboard
+        </button>
+        <button type="button" class="nav-btn" data-view="chat-logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Chat Logs
+        </button>
+        <button type="button" class="nav-btn" data-view="knowledge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Knowledge Base
+        </button>
+        <button type="button" class="nav-btn" data-view="model-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Model Settings
+        </button>
+        <button type="button" class="nav-btn" data-view="access">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Security &amp; Access
+        </button>
+        <button type="button" class="nav-btn" data-view="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          Analytics
+        </button>
+        <button type="button" class="nav-btn" data-view="system-health">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          System Health
+        </button>
+        <button type="button" class="nav-btn" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="server-pill">
+          <span id="server-dot" class="live-dot"></span>
+          <span id="server-label">Server Online</span>
+        </div>
+        <div id="uptime-readout" class="uptime-text">Uptime: 0m 0s</div>
+        <button id="sidebar-wake-toggle" type="button" class="voice-mini-btn" role="switch" aria-checked="false">
+          <span>Hey Kurama</span>
+          <strong id="sidebar-wake-state">OFF</strong>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-stage">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="kanji-mark">九尾</div>
+        <img src="/admin/assets/kurama-banner.jpg" alt="">
+      </div>
+
+      <div class="stage-content">
+        <header class="top-header">
+          <div>
+            <h1 class="welcome-title">Welcome back, Admin!</h1>
+            <p class="welcome-sub">Control. Monitor. Improve.</p>
+          </div>
+          <div class="header-actions">
+            <a href="/" class="pill-link">Open Web Console</a>
+            <span id="header-provider-pill" class="admin-badge">admin · local intent</span>
+          </div>
+        </header>
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view-panel">
+          <div class="kpi-grid">
+            <article class="card kpi-card">
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <div id="kpi-chats" class="kpi-value">0</div>
+                <div class="kpi-meta"><span>Total Chats</span><span id="kpi-chats-today" class="kpi-delta">+0 today</span></div>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <div>
+                <div id="kpi-apps" class="kpi-value">0</div>
+                <div class="kpi-meta"><span>Indexed Apps</span><span id="kpi-tools-count" class="kpi-delta">20 tools</span></div>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+              </div>
+              <div>
+                <div id="kpi-success" class="kpi-value">100%</div>
+                <div class="kpi-meta"><span>Tool Success</span><span id="kpi-cpu" class="kpi-delta">CPU 0%</span></div>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div>
+                <div id="kpi-latency" class="kpi-value">0ms</div>
+                <div class="kpi-meta"><span>Avg Response</span><span id="kpi-ram" class="kpi-delta">RAM 0%</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="mid-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+                  Chat Analytics
+                </h2>
+                <span class="badge">Last 7 Days</span>
+              </div>
+              <div id="chat-analytics-chart" class="chart-box"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                  Intent Distribution
+                </h2>
+              </div>
+              <div class="donut-wrap">
+                <div class="donut-box">
+                  <svg id="donut-svg" viewBox="0 0 140 140" width="152" height="152"></svg>
+                  <div class="donut-center-logo">
+                    <img src="/admin/assets/kurama-emblem.png" alt="">
+                  </div>
+                </div>
+                <div id="intent-legend" class="legend-list"></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  Recent Activity
+                </h2>
+                <button type="button" class="btn-outline" style="height:28px;padding:0 10px;font-size:0.76rem;" data-jump="analytics">View All</button>
+              </div>
+              <div id="recent-activity-list" class="activity-list"></div>
+            </article>
+          </div>
+
+          <div class="bottom-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                  Model Performance
+                </h2>
+                <span id="perf-provider-badge" class="badge">local_fallback</span>
+              </div>
+              <div class="perf-subgrid">
+                <div class="perf-tile">
+                  <div class="perf-label">Response Time</div>
+                  <div id="perf-latency" class="perf-num">0ms</div>
+                  <svg id="spark-latency" class="sparkline" viewBox="0 0 160 44"></svg>
+                </div>
+                <div class="perf-tile">
+                  <div class="perf-label">Tool Executions</div>
+                  <div id="perf-tools" class="perf-num">0</div>
+                  <svg id="spark-bars" class="sparkline" viewBox="0 0 160 44"></svg>
+                </div>
+                <div class="perf-tile">
+                  <div class="perf-label">Success Rate</div>
+                  <div id="perf-rate" class="perf-num">100%</div>
+                  <svg id="spark-rate" class="sparkline" viewBox="0 0 160 44"></svg>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+                  Quick Actions
+                </h2>
+              </div>
+              <div class="quick-grid">
+                <button id="qa-reindex" type="button" class="quick-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <span>Update App Index</span>
+                </button>
+                <button id="qa-restart-voice" type="button" class="quick-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                  <span>Restart Voice Listener</span>
+                </button>
+                <button type="button" class="quick-btn" data-jump="chat-logs">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                  <span>View Chat Logs</span>
+                </button>
+                <button type="button" class="quick-btn" data-jump="model-settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg>
+                  <span>Adjust API &amp; Settings</span>
+                </button>
+              </div>
+              <div id="qa-status" class="toast-bar"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CHAT LOGS -->
+        <section id="view-chat-logs" class="view-panel" hidden>
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">Chat &amp; Voice Transcript Logs</h2>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select id="log-source-filter" style="height:34px;border-radius:8px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-subtle);padding:0 10px;">
+                  <option value="all">All Sources</option>
+                  <option value="web">Web</option>
+                  <option value="voice">Voice</option>
+                  <option value="cli">CLI</option>
+                </select>
+                <button id="clear-logs-btn" type="button" class="btn-outline">Clear History</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Time</th><th>Source</th><th>Role</th><th>Message</th></tr>
+                </thead>
+                <tbody id="chat-logs-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: KNOWLEDGE BASE (Aliases, Preferences, Routines) -->
+        <section id="view-knowledge" class="view-panel" hidden>
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">App Launch Aliases</h2>
+              </div>
+              <form id="alias-form" style="display:flex;gap:8px;margin-bottom:12px;">
+                <input id="alias-key" type="text" placeholder="Alias (e.g. code)" required style="flex:1;padding:8px 10px;border-radius:8px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-subtle);">
+                <input id="alias-target" type="text" placeholder="Target App (e.g. Visual Studio Code)" required style="flex:1.4;padding:8px 10px;border-radius:8px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-subtle);">
+                <button type="submit" class="btn-ember">Add</button>
+              </form>
+              <table class="data-table">
+                <thead><tr><th>Alias</th><th>Target App</th><th></th></tr></thead>
+                <tbody id="aliases-tbody"></tbody>
+              </table>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">User Preferences &amp; Routines</h2>
+              </div>
+              <form id="pref-form" style="display:flex;gap:8px;margin-bottom:12px;">
+                <input id="pref-key" type="text" placeholder="Key (e.g. browser)" required style="flex:1;padding:8px 10px;border-radius:8px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-subtle);">
+                <input id="pref-val" type="text" placeholder="Value (e.g. Google Chrome)" required style="flex:1.4;padding:8px 10px;border-radius:8px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-subtle);">
+                <button type="submit" class="btn-ember">Save</button>
+              </form>
+              <table class="data-table" style="margin-bottom:18px;">
+                <thead><tr><th>Preference</th><th>Value</th><th></th></tr></thead>
+                <tbody id="prefs-tbody"></tbody>
+              </table>
+              <h3 style="margin:0 0 8px;font-size:0.9rem;color:var(--text-secondary);">Saved Automation Routines</h3>
+              <div id="routines-list" style="display:grid;gap:8px;"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 4: MODEL & VOICE SETTINGS (API KEYS HERE!) -->
+        <section id="view-model-settings" class="view-panel" hidden>
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">LLM Provider &amp; Bring Your Own API Key</h2>
+                <span id="ms-active-badge" class="badge badge--ok">active</span>
+              </div>
+              <form id="model-settings-form">
+                <div class="field">
+                  <label for="ms-provider">Provider</label>
+                  <select id="ms-provider">
+                    <option value="auto">Auto (Use configured key, else Local Intent Mode)</option>
+                    <option value="gemini">Google Gemini</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="groq">Groq</option>
+                    <option value="anthropic">Anthropic Claude</option>
+                    <option value="nvidia">NVIDIA NIM</option>
+                    <option value="ollama">Local Ollama</option>
+                    <option value="local_fallback">Local Intent Mode Only</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ms-model">Model Override (optional)</label>
+                  <input id="ms-model" type="text" placeholder="e.g. minimaxai/minimax-m3.1-flash, qwen/qwen3.8-27b, gemini-2.5-flash">
+                </div>
+                <div class="field">
+                  <label for="ms-gemini-key">Gemini API Key</label>
+                  <input id="ms-gemini-key" type="password" placeholder="Paste Gemini key to save">
+                </div>
+                <div class="field">
+                  <label for="ms-openai-key">OpenAI API Key</label>
+                  <input id="ms-openai-key" type="password" placeholder="Paste OpenAI key to save">
+                </div>
+                <div class="field">
+                  <label for="ms-groq-key">Groq API Key</label>
+                  <input id="ms-groq-key" type="password" placeholder="Paste Groq key to save">
+                </div>
+                <div class="field">
+                  <label for="ms-anthropic-key">Anthropic API Key</label>
+                  <input id="ms-anthropic-key" type="password" placeholder="Paste Anthropic key to save">
+                </div>
+                <div class="field">
+                  <label for="ms-nvidia-key">Nvidia API Key</label>
+                  <input id="ms-nvidia-key" type="password" placeholder="Paste Nvidia key (nvapi-...) to save">
+                </div>
+                <button type="submit" class="btn-ember">Save API &amp; Model Settings</button>
+                <div id="ms-status" class="toast-bar"></div>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">Voice &amp; "Hey Kurama" Configuration</h2>
+              </div>
+              <form id="voice-settings-form">
+                <div class="field">
+                  <label for="vs-wake-enabled">Always-On "Hey Kurama" Background Listener</label>
+                  <select id="vs-wake-enabled">
+                    <option value="false">OFF (Microphone hardware released)</option>
+                    <option value="true">ON (Always listening for Hey Kurama)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="vs-wake-phrases">Wake Phrases (comma separated)</label>
+                  <input id="vs-wake-phrases" type="text" placeholder="hey kurama,ok kurama,hi kurama,kurama">
+                </div>
+                <div class="field">
+                  <label for="vs-whisper">Local Whisper Model</label>
+                  <select id="vs-whisper">
+                    <option value="tiny.en">tiny.en (Fastest on CPU)</option>
+                    <option value="base.en">base.en (Balanced accuracy)</option>
+                    <option value="small.en">small.en (Higher accuracy)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="vs-tts-enabled">Spoken Voice Reply (TTS)</label>
+                  <select id="vs-tts-enabled">
+                    <option value="true">ON (Speak responses aloud)</option>
+                    <option value="false">OFF (Silent text mode)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="vs-tts-voice">Neural Voice Name</label>
+                  <input id="vs-tts-voice" type="text" placeholder="en-US-AndrewNeural">
+                </div>
+                <button type="submit" class="btn-ember">Save Voice Settings</button>
+                <div id="vs-status" class="toast-bar"></div>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ACCESS & SECURITY -->
+        <section id="view-access" class="view-panel" hidden>
+          <article class="card" style="max-width:640px;">
+            <div class="card-head">
+              <h2 class="card-title">Safety Confirmation Gate &amp; Admin Access</h2>
+            </div>
+            <form id="security-form">
+              <div class="field">
+                <label for="sec-policy">Automation Confirmation Policy</label>
+                <select id="sec-policy">
+                  <option value="ask_high_risk">Ask confirmation on High-Risk actions (PowerShell, Shutdown/Restart)</option>
+                  <option value="ask_moderate_and_high">Ask on Moderate + High-Risk (includes closing apps, typing, lock)</option>
+                  <option value="ask_all_tools">Ask confirmation before every automation tool</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sec-token-enabled">Require X-Kurama-Token Header for Admin Endpoints</label>
+                <select id="sec-token-enabled">
+                  <option value="false">Disabled (Localhost-only protection)</option>
+                  <option value="true">Enabled</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sec-token-val">Admin Token (saved in .env)</label>
+                <input id="sec-token-val" type="password" placeholder="Optional local admin token">
+              </div>
+              <button type="submit" class="btn-ember">Apply Security Policy</button>
+              <div id="sec-status" class="toast-bar"></div>
+            </form>
+          </article>
+        </section>
+
+        <!-- VIEW 6: ANALYTICS & AUDIT -->
+        <section id="view-analytics" class="view-panel" hidden>
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">Tool Execution Audit Trail</h2>
+              <button id="refresh-audit-btn" type="button" class="btn-outline">Refresh</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Time</th><th>Tool</th><th>Tier</th><th>Source</th><th>Status</th><th>Result</th></tr>
+                </thead>
+                <tbody id="audit-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 7: SYSTEM HEALTH & INSTALLED APPS -->
+        <section id="view-system-health" class="view-panel" hidden>
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">Windows Hardware &amp; Voice Diagnostics</h2>
+              </div>
+              <div id="health-details" style="display:grid;gap:10px;"></div>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">Indexed Windows Apps</h2>
+                <button id="health-reindex-btn" type="button" class="btn-outline">Re-index</button>
+              </div>
+              <input id="health-app-search" type="search" placeholder="Filter installed apps…" style="width:100%;padding:8px 12px;border-radius:8px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-subtle);margin-bottom:10px;">
+              <div style="max-height:340px;overflow-y:auto;">
+                <table class="data-table">
+                  <thead><tr><th>App Name</th><th>Type</th><th></th></tr></thead>
+                  <tbody id="health-apps-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 8: GENERAL SETTINGS -->
+        <section id="view-settings" class="view-panel" hidden>
+          <article class="card" style="max-width:640px;">
+            <div class="card-head">
+              <h2 class="card-title">Assistant Identity &amp; Daemon Links</h2>
+            </div>
+            <form id="general-settings-form">
+              <div class="field">
+                <label for="gs-name">Assistant Name</label>
+                <input id="gs-name" type="text" placeholder="Kurama">
+              </div>
+              <div class="field">
+                <label for="gs-ollama">Ollama Base URL (if using local models)</label>
+                <input id="gs-ollama" type="text" placeholder="http://127.0.0.1:11434/v1">
+              </div>
+              <button type="submit" class="btn-ember">Save General Settings</button>
+              <div id="gs-status" class="toast-bar"></div>
+            </form>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>
