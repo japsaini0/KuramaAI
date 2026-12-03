@@ -9,7 +9,7 @@
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Release](https://img.shields.io/badge/Download-Kurama.exe-orange)](https://github.com/YOUR_USERNAME/kurama/releases/latest)
 
-[**⬇ Download (Windows .exe)**](https://github.com/YOUR_USERNAME/kurama/releases/latest) · [**Docs**](#-rest-api--websocket-reference) · [**Report a bug**](https://github.com/YOUR_USERNAME/kurama/issues)
+[**⬇ Download (Windows .exe)**](https://github.com/japsaini0/kuramaai/releases/latest) · [**Docs**](#-rest-api--websocket-reference) · [**Report a bug**](https://github.com/japsaini0/kuramaai/issues)
 
 </div>
 
